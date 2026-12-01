@@ -101,7 +101,7 @@ Choose `Use Git from the Windows command prompt`. This isn't mandatory, so if yo
 2. Open the solution file **C:\mpc-hc\mpc-hc.sln**.
    Change the solution's configuration to **Release** (in the toolbar).
 3. Press **F7** to build the solution.
-4. You now have **mpc-hc.exe** under **C:\mpc-hc\bin\mpc-hc_x86**
+4. You now have **anime-mpc-hc.exe** under **C:\mpc-hc\bin\mpc-hc_x86**
 5. Open the solution file **C:\mpc-hc\mpciconlib.sln**
 6. Press **F7** to build the solution.
 7. You now have **mpciconlib.dll** under **C:\mpc-hc\bin\mpc-hc_x86**

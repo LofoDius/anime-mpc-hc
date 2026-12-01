@@ -50,7 +50,7 @@
 #include "..\include\version.h"
 
 #define copyright_str   str(MPC_COPYRIGHT_STR)
-#define app_name        "MPC-HC"
+#define app_name        "anime-mpc-hc"
 
 #if MPC_NIGHTLY_RELEASE
   #define app_ver       str(MPC_VERSION_MAJOR) + "." + str(MPC_VERSION_MINOR) + "." + str(MPC_VERSION_PATCH) + "." + str(MPC_VERSION_REV)
@@ -69,13 +69,13 @@
 
 #ifdef x64Build
   #define bindir        = AddBackslash(base_bindir) + "mpc-hc_x64"
-  #define mpchc_exe     = "mpc-hc64.exe"
+  #define mpchc_exe     = "anime-mpc-hc64.exe"
   #define mpchc_ini     = "mpc-hc64.ini"
   #define lavfiltersdir = "LAVFilters64"
   #define OutFilename   = app_name + "." + app_ver + ".x64"
 #else
   #define bindir        = AddBackslash(base_bindir) + "mpc-hc_x86"
-  #define mpchc_exe     = "mpc-hc.exe"
+  #define mpchc_exe     = "anime-mpc-hc.exe"
   #define mpchc_ini     = "mpc-hc.ini"
   #define lavfiltersdir = "LAVFilters"
   #define OutFilename   = app_name + "." + app_ver + ".x86"

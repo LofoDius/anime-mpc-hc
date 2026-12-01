@@ -389,7 +389,7 @@ IF NOT DEFINED SEVENZIP (
   EXIT /B
 )
 
-IF /I "%~1" == "Filters" (SET "NAME=MPC-HC_standalone_filters") ELSE (SET "NAME=MPC-HC")
+IF /I "%~1" == "Filters" (SET "NAME=MPC-HC_standalone_filters") ELSE (SET "NAME=anime-mpc-hc")
 IF /I "%~2" == "Win32" (
   SET ARCH=x86
 ) ELSE (
@@ -398,7 +398,7 @@ IF /I "%~2" == "Win32" (
 
 IF DEFINED MPCHC_LITE (
   CALL :SubCopyDXDll %ARCH% " Lite"
-) ELSE IF /I "%NAME%" == "MPC-HC" (
+) ELSE IF /I "%NAME%" == "anime-mpc-hc" (
   CALL :SubCopyDXDll %ARCH%
 )
 
@@ -426,7 +426,7 @@ SET "PDB_FILES=*.pdb"
 IF NOT DEFINED MPCHC_LITE (SET "PDB_FILES=%PDB_FILES% %LAVFILTERSDIR%\*.pdb")
 
 REM Compress the pdb file for mpc-hc only
-IF /I "%NAME%" == "MPC-HC" (
+IF /I "%NAME%" == "anime-mpc-hc" (
   PUSHD "%VS_OUT_DIR%"
   TITLE Creating archive %PCKG_NAME%.pdb.7z...
   START "7z" /B /WAIT "%SEVENZIP%" a -t7z "%PCKG_NAME%.pdb.7z" %PDB_FILES% -m0=LZMA2^
@@ -440,7 +440,7 @@ IF /I "%NAME%" == "MPC-HC" (
 TITLE Copying %PCKG_NAME%...
 IF NOT EXIST "%PCKG_NAME%" MD "%PCKG_NAME%"
 
-IF /I "%NAME%" == "MPC-HC" (
+IF /I "%NAME%" == "anime-mpc-hc" (
   IF NOT DEFINED MPCHC_LITE (
     IF /I "%BUILDCFG%" NEQ "Debug" (
       IF NOT EXIST "%PCKG_NAME%\Lang"          MD "%PCKG_NAME%\Lang"
@@ -448,9 +448,9 @@ IF /I "%NAME%" == "MPC-HC" (
     IF NOT EXIST "%PCKG_NAME%\%LAVFILTERSDIR%" MD "%PCKG_NAME%\%LAVFILTERSDIR%"
   )
   IF /I "%ARCH%" == "x64" (
-    COPY /Y /V "%VS_OUT_DIR%\mpc-hc64.exe" "%PCKG_NAME%\mpc-hc64.exe" >NUL
+    COPY /Y /V "%VS_OUT_DIR%\anime-mpc-hc64.exe" "%PCKG_NAME%\anime-mpc-hc64.exe" >NUL
   ) ELSE (
-    COPY /Y /V "%VS_OUT_DIR%\mpc-hc.exe"   "%PCKG_NAME%\mpc-hc.exe" >NUL
+    COPY /Y /V "%VS_OUT_DIR%\anime-mpc-hc.exe"   "%PCKG_NAME%\anime-mpc-hc.exe" >NUL
   )
   COPY /Y /V "%VS_OUT_DIR%\mpciconlib.dll"                "%PCKG_NAME%\*.dll" >NUL
   IF NOT DEFINED MPCHC_LITE (

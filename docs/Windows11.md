@@ -9,7 +9,7 @@ git submodule update --init --recursive
 
 The executable and its runtime dependencies are placed in
 `bin/mpc-hc_x64`. Keep that entire directory together when copying the player
-to another machine. Do not copy just `mpc-hc64.exe`.
+to another machine. Do not copy just `anime-mpc-hc64.exe`.
 
 Prerequisites in Visual Studio Installer:
 

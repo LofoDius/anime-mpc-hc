@@ -19,7 +19,7 @@
 STRINGTABLE
 BEGIN
     AFX_IDS_APP_TITLE       "MPC-HC"
-    IDR_MAINFRAME           "Media Player Classic Home Cinema"
+    IDR_MAINFRAME           "anime-mpc-hc"
 END
 
 STRINGTABLE

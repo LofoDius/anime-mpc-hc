@@ -54,7 +54,7 @@ try {
     $translationCommand = "`"$devcmd`" -arch=x64 -host_arch=x64 -vcvars_ver=14.16 && msbuild src\mpc-hc\mpcresources\BuildAll.vcxproj /m:1 /nr:false /t:Build /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v141 /p:MPCHC_WINDOWS11=true /p:MPCHC_WINSDK_VER=$WindowsSdkVersion /p:BuildProjectReferences=false /p:SolutionDir=`"$root/`" /p:OutDir=`"$output/Lang/`" /nologo /v:minimal /fl /flp:logfile=build\windows11-translations.log;verbosity=minimal"
     & $env:ComSpec /d /s /c $translationCommand
     if ($LASTEXITCODE -ne 0) { throw 'Translation build failed. See build/windows11-translations.log.' }
-    Write-Host "Built: $output/mpc-hc64.exe"
+    Write-Host "Built: $output/anime-mpc-hc64.exe"
 } finally {
     if (Get-Variable previousWindows11 -ErrorAction SilentlyContinue) { $env:MPCHC_WINDOWS11 = $previousWindows11 }
     Pop-Location
