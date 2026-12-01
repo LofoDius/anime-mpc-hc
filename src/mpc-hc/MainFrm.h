@@ -674,6 +674,7 @@ public:
 
     afx_msg void OnSysCommand(UINT nID, LPARAM lParam);
     afx_msg void OnActivateApp(BOOL bActive, DWORD dwThreadID);
+    LRESULT DispatchMediaCommand(UINT appCommand, UINT command);
     afx_msg LRESULT OnAppCommand(WPARAM wParam, LPARAM lParam);
     afx_msg void OnRawInput(UINT nInputcode, HRAWINPUT hRawInput);
 

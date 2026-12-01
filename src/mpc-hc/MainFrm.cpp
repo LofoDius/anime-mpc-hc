@@ -1652,6 +1652,26 @@ void CMainFrame::OnActivateApp(BOOL bActive, DWORD dwThreadID)
     }
 }
 
+LRESULT CMainFrame::DispatchMediaCommand(UINT appCommand, UINT command)
+{
+    if ((appCommand == APPCOMMAND_MEDIA_NEXTTRACK || appCommand == MCE_MEDIA_NEXTTRACK)
+            && command == ID_NAVIGATE_SKIPFORWARD
+            && GetLoadState() == MLS::LOADED && GetPlaybackMode() == PM_FILE && m_pMS) {
+        SetupChapters();
+        REFERENCE_TIME position, duration;
+        if (m_pCB->ChapGetCount() == 0
+                && SUCCEEDED(m_pMS->GetCurrentPosition(&position))
+                && SUCCEEDED(m_pMS->GetDuration(&duration))
+                && position >= 0 && position < duration && position < duration - position) {
+            constexpr REFERENCE_TIME jump = 90 * 10000000LL;
+            SeekTo(position + std::min(jump, duration - position));
+            return TRUE;
+        }
+    }
+
+    return SendMessage(WM_COMMAND, command);
+}
+
 LRESULT CMainFrame::OnAppCommand(WPARAM wParam, LPARAM lParam)
 {
     UINT cmd  = GET_APPCOMMAND_LPARAM(lParam);
@@ -1672,7 +1692,7 @@ LRESULT CMainFrame::OnAppCommand(WPARAM wParam, LPARAM lParam)
         POSITION pos = s.wmcmds.GetHeadPosition();
         while (pos) {
             const wmcmd& wc = s.wmcmds.GetNext(pos);
-            if (wc.appcmd == cmd && TRUE == SendMessage(WM_COMMAND, wc.cmd)) {
+            if (wc.appcmd == cmd && TRUE == DispatchMediaCommand(cmd, wc.cmd)) {
                 fRet = TRUE;
             }
         }
@@ -1716,7 +1736,7 @@ void CMainFrame::OnRawInput(UINT nInputcode, HRAWINPUT hRawInput)
             while (pos) {
                 const wmcmd& wc = s.wmcmds.GetNext(pos);
                 if (wc.appcmd == nMceCmd) {
-                    SendMessage(WM_COMMAND, wc.cmd);
+                    DispatchMediaCommand(nMceCmd, wc.cmd);
                     break;
                 }
             }
@@ -1734,7 +1754,7 @@ LRESULT CMainFrame::OnHotKey(WPARAM wParam, LPARAM lParam)
 
         while (pos) {
             const wmcmd& wc = s.wmcmds.GetNext(pos);
-            if (wc.appcmd == wParam && TRUE == SendMessage(WM_COMMAND, wc.cmd)) {
+            if (wc.appcmd == wParam && TRUE == DispatchMediaCommand(wc.appcmd, wc.cmd)) {
                 fRet = TRUE;
             }
         }
@@ -8426,12 +8446,7 @@ void CMainFrame::OnNavigateSkip(UINT nID)
             if (nID == ID_NAVIGATE_SKIPBACK) {
                 SendMessage(WM_COMMAND, ID_NAVIGATE_SKIPBACKFILE);
             } else if (nID == ID_NAVIGATE_SKIPFORWARD) {
-                if (m_pCB->ChapGetCount() == 0) {
-                    // Without chapters, seek forward 90 seconds instead of opening the next file.
-                    SeekTo(m_wndSeekBar.GetPos() + 90i64 * 10000000);
-                } else {
-                    SendMessage(WM_COMMAND, ID_NAVIGATE_SKIPFORWARDFILE);
-                }
+                SendMessage(WM_COMMAND, ID_NAVIGATE_SKIPFORWARDFILE);
             }
         }
     } else if (GetPlaybackMode() == PM_DVD) {
@@ -8473,7 +8488,6 @@ void CMainFrame::OnUpdateNavigateSkip(CCmdUI* pCmdUI)
                         && m_iDVDDomain != DVD_DOMAIN_VideoManagerMenu
                         && m_iDVDDomain != DVD_DOMAIN_VideoTitleSetMenu)
                        || (GetPlaybackMode() == PM_FILE  && s.fUseSearchInFolder)
-                       || (GetPlaybackMode() == PM_FILE  && pCmdUI->m_nID == ID_NAVIGATE_SKIPFORWARD)
                        || (GetPlaybackMode() == PM_FILE  && !s.fUseSearchInFolder && (m_wndPlaylistBar.GetCount() > 1 || m_pCB->ChapGetCount() > 1))
                        || (GetPlaybackMode() == PM_DIGITAL_CAPTURE && !m_pDVBState->bSetChannelActive)));
 }
